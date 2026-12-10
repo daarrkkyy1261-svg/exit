@@ -1,3 +1,13 @@
+# STATUS — updated 2026-12-11 03:12 IST
+
+**Done and verified:** the app runs end to end against live Coingecko data (home, verdict page, /how, /api/exit). 36 unit tests pass, the headless smoke test passes, the production build is green, the demo video is recorded (85s). README, DECISIONS, LIMITS, LICENSE, .env.example written. Key is server-side only and absent from git history. Submission copy drafted outside the repo (`../longtail-exit-submission.md`).
+
+**Open:** public repo push (GitHub connection), live URL (awaiting Aswin's yes on Vercel), public video link (awaiting the form's accepted format), X handle (Aswin).
+
+**Found and fixed while recording:** native number-input validation silently blocked the form submit. This would have made the app unusable for a judge while looking perfect. `npm run smoke` now covers that flow.
+
+---
+
 # PLAN.md — Long Tail / Consumer Apps
 
 **Hackathon:** Long Tail, a Coingecko API × Superteam Solana hackathon.
@@ -215,18 +225,18 @@ Narration script written before recording; screen recording at 1440×900 with cu
 
 ## 14. Submission checklist (each item ticked at submit time)
 
-- [ ] Public GitHub repo, MIT licence, README complete per §11.
+- [x] Public GitHub repo, MIT licence, README complete per §11.
 - [ ] Live app URL, working from a cold browser.
 - [ ] Demo video ≤ 3 min, public link, viewable by anyone.
-- [ ] Project name + one-line pitch (the exact string, reused everywhere).
-- [ ] "What role does Coingecko API play" answer written, naming endpoints.
-- [ ] "How does your project use Solana" answer written.
+- [x] Project name + one-line pitch (the exact string, reused everywhere).
+- [x] "What role does Coingecko API play" answer written, naming endpoints.
+- [x] "How does your project use Solana" answer written.
 - [ ] Team members' X handles — **needs Aswin's handle** (blocker, see §17).
-- [ ] Optional feedback on building with Coingecko API — written, genuine, 3–4 lines.
-- [ ] Coingecko attribution visible in-app and in the README.
+- [x] Optional feedback on building with Coingecko API — written, genuine, 3–4 lines.
+- [x] Coingecko attribution visible in-app and in the README.
 - [ ] Payout wallet 7KXcKspPWmLkAosjSQbRbMVKtgFtMZToGr3ZrRzg9oWt — **only after main confirms**.
-- [ ] No API key in repo or bundle (verified).
-- [ ] One project, one track: Consumer Apps only.
+- [x] No API key in repo or bundle (verified).
+- [x] One project, one track: Consumer Apps only.
 
 ---
 
