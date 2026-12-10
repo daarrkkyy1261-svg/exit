@@ -6,6 +6,22 @@ Paste a Solana token address and the size of your position. Exit reads live liqu
 
 ![Exit verdict page](docs/screenshot-token.png)
 
+## Screens
+
+A Trap, from the real page: BONK at a $250,000 position. Twenty pools, $709K of liquidity, and
+selling would still move the price 65.59%, because the capacity at a 5% move is $9,216.
+
+![Trap verdict](docs/screenshot-trap.png)
+
+The same product on a healthy market: JUP at $5,000, 0.652% price move, Thin, with the rule and
+the multiple that produced the verdict stated on the card.
+
+![Thin verdict](docs/screenshot-thin.png)
+
+The method page, including the worked example a non-crypto reader can follow.
+
+![How it works](docs/screenshot-how.png)
+
 ---
 
 ## Run it in 30 seconds
