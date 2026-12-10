@@ -65,6 +65,9 @@ export default async function TokenPage({ params, searchParams }: Props) {
     : null;
   const points = ohlcv && ohlcv.kind === "ok" ? ohlcv.value : [];
 
+  const multiple = model.capacity5pctUsd / size;
+  const multipleText = model.capacity5pctUsd <= 0 ? "0x" : multiple < 0.1 ? "<0.1x" : `${multiple.toFixed(1)}x`;
+
   const impactText = model.poolCount === 0 ? "would not fill at all" : `would move the price about ${pct(model.impactForPosition, model.impactForPosition < 0.01 ? 3 : 2)}`;
 
   return (
@@ -139,8 +142,7 @@ export default async function TokenPage({ params, searchParams }: Props) {
           <h3>Why this verdict</h3>
           <div className="ruleline">
             Capacity at a 5% move is{" "}
-            <strong>{model.capacity5pctUsd > 0 ? `${(model.capacity5pctUsd / size).toFixed(1)}x` : "0x"}</strong> your
-            position. <span style={{ color: "var(--ink-faint)" }}>{BAND_RULE[model.band]}</span>
+            <strong>{multipleText}</strong> your position. <span style={{ color: "var(--ink-faint)" }}>{BAND_RULE[model.band]}</span>
           </div>
           <ul className="reasons">
             {model.reasons.length === 0 ? <li>Nothing in the data stands out. The depth is there for a size like yours.</li> : null}
