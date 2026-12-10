@@ -57,6 +57,25 @@ export default function HowPage() {
       </div>
 
       <div className="section card">
+        <h3>Worked example, with the real numbers from a live page</h3>
+        <p>
+          Take a token whose pools add up to $708,000 of liquidity, which means about $354,000 of
+          depth on the side you would be selling into. The capacity formula gives:
+        </p>
+        <p className="mono" style={{ color: "var(--ink)", fontSize: 14, lineHeight: 1.9 }}>
+          354,000 * (1 / sqrt(1 - 0.05) - 1) = about $9,200 at a 5% move
+          <br />
+          354,000 * (1 / sqrt(1 - 0.02) - 1) = about $3,600 at a 2% move
+        </p>
+        <p>
+          A $1,000 position is a ninth of that capacity, so it moves the price about 0.56% and the
+          verdict is Thin. A $250,000 position is twenty-seven times the capacity, so it would move
+          the price about 66% and the verdict is Trap. Same token, same day, same pools: the size is
+          the variable that decides it.
+        </p>
+      </div>
+
+      <div className="section card">
         <h3>What this model does not know</h3>
         <p>
           Not every Solana pool is constant product. Meteora DLMM and concentrated-liquidity pools hold more depth near
