@@ -139,3 +139,18 @@ footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--line);
   background: var(--panel-2); border: 1px solid var(--line); margin-bottom: 6px; line-height: 1.5;
 }
 .ruleline strong { color: var(--ink); font-family: var(--mono); }
+
+/* Accessibility: visible focus, skip link, no reliance on colour alone */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.skip {
+  position: absolute; left: -9999px; top: 0; background: var(--ink); color: #0a0b0d;
+  padding: 10px 16px; border-radius: 0 0 8px 0; font-size: 14px; font-weight: 600; z-index: 100;
+}
+.skip:focus { left: 0; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

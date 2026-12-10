@@ -3,7 +3,7 @@ import { SearchForm } from "../components/SearchForm";
 
 export default function Home() {
   return (
-    <main>
+    <main id="main">
       <h1>Can you actually get out of this token?</h1>
       <p className="lede">
         Every token looks liquid until you try to sell. Paste a Solana token address and the size you hold. Exit reads

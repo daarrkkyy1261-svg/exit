@@ -32,7 +32,7 @@ export default async function TokenPage({ params, searchParams }: Props) {
 
   if (!isSolanaAddress(address)) {
     return (
-      <main>
+      <main id="main">
         <h1 style={{ fontSize: 30 }}>That is not a Solana token address</h1>
         <p className="lede">Solana token addresses are 32 to 44 characters of base58. Paste one and try again.</p>
         <ErrorCard title="What we got" detail={address.slice(0, 120) || "(nothing)"} />
@@ -47,7 +47,7 @@ export default async function TokenPage({ params, searchParams }: Props) {
 
   if (result.kind === "unavailable") {
     return (
-      <main>
+      <main id="main">
         <h1 style={{ fontSize: 30 }}>Coingecko could not answer for this token</h1>
         <ErrorCard title={result.reason.replace("_", " ")} detail={result.message} />
         <p style={{ marginTop: 24 }}>
@@ -71,7 +71,7 @@ export default async function TokenPage({ params, searchParams }: Props) {
   const impactText = model.poolCount === 0 ? "would not fill at all" : `would move the price about ${pct(model.impactForPosition, model.impactForPosition < 0.01 ? 3 : 2)}`;
 
   return (
-    <main>
+    <main id="main">
       <div className="verdict-head">
         <div className="tokenline">
           {snapshot.info.imageUrl ? (

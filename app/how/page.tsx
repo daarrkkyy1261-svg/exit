@@ -4,7 +4,7 @@ export const metadata = { title: "How Exit computes a verdict" };
 
 export default function HowPage() {
   return (
-    <main>
+    <main id="main">
       <h1 style={{ fontSize: 34 }}>How the verdict is computed</h1>
       <p className="lede">
         Three numbers decide everything: how much depth sits behind the token, how much of it your size would eat, and

@@ -12,6 +12,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <a className="skip" href="#main">Skip to content</a>
         <div className="shell">
           <header className="topbar">
             <Link href="/" className="brand">
