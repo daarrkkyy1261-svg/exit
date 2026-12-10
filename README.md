@@ -27,6 +27,13 @@ Run the tests:
 npm test
 ```
 
+Drive the real UI in a headless browser (needs the app running, then in a second terminal):
+
+```bash
+npm start          # terminal 1
+npm run smoke      # terminal 2 - form submit, re-run for a new size, API shape, bad-address rejection
+```
+
 Production build:
 
 ```bash

@@ -101,6 +101,14 @@ export type SnapshotResult =
   | { kind: "unavailable"; reason: string; message: string };
 
 export async function fetchSnapshot(address: string, key = process.env.CG_API_KEY): Promise<SnapshotResult> {
+  if (!key) {
+    return {
+      kind: "unavailable",
+      reason: "no_key",
+      message: "No Coingecko API key is configured. Add CG_API_KEY to .env.local (a free Demo key from coingecko.com works).",
+    };
+  }
+
   const info = await get(`/onchain/networks/solana/tokens/${address}/info`, key);
   if (info.kind === "unavailable") return { kind: "unavailable", reason: info.reason, message: info.message };
 
@@ -118,6 +126,10 @@ export async function fetchSnapshot(address: string, key = process.env.CG_API_KE
 }
 
 export async function fetchPoolOhlcv(poolAddress: string, key = process.env.CG_API_KEY): Promise<Result<OhlcvPoint[]>> {
+  if (!key) {
+    return { kind: "unavailable", reason: "no_key", message: "No Coingecko API key is configured." };
+  }
+
   const res = await get(`/onchain/networks/solana/pools/${poolAddress}/ohlcv/hour?aggregate=1&limit=48`, key);
   if (res.kind === "unavailable") return res;
   return { kind: "ok", value: mapOhlcv(res.value) };

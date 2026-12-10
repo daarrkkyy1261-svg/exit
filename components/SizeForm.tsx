@@ -10,6 +10,7 @@ export function SizeForm({ address, size }: { address: string; size: number }) {
   return (
     <form
       className="searchbar"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
         const n = Math.max(1, Math.round(Number(value) || size));
@@ -19,8 +20,8 @@ export function SizeForm({ address, size }: { address: string; size: number }) {
       <input
         className="size mono"
         type="number"
-        min={1}
-        step={100}
+        min={0}
+        step="any"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         aria-label="Your position size in USD"

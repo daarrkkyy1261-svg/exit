@@ -24,6 +24,7 @@ export function SearchForm({ examples, initialAddress = "", initialSize = 1000 }
     <div>
       <form
         className="searchbar"
+        noValidate
         onSubmit={(e) => {
           e.preventDefault();
           go(address);
@@ -41,8 +42,8 @@ export function SearchForm({ examples, initialAddress = "", initialSize = 1000 }
         <input
           className="size mono"
           type="number"
-          min={1}
-          step={100}
+          min={0}
+          step="any"
           value={size}
           onChange={(e) => setSize(e.target.value)}
           aria-label="Position size in USD"

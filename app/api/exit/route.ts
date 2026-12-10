@@ -20,7 +20,8 @@ export async function GET(request: Request) {
 
   const result = await cached(`snapshot:${address}`, 60_000, () => fetchSnapshot(address));
   if (result.kind === "unavailable") {
-    const status = result.reason === "not_found" ? 404 : result.reason === "rate_limited" ? 429 : 502;
+    const status =
+      result.reason === "not_found" ? 404 : result.reason === "rate_limited" ? 429 : result.reason === "no_key" ? 503 : 502;
     return NextResponse.json({ error: result.reason, message: result.message }, { status });
   }
 

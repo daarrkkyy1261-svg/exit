@@ -28,5 +28,5 @@ export type OhlcvPoint = { t: number; open: number; high: number; low: number; c
 
 export type TokenSnapshot = { info: TokenInfo; pools: Pool[]; capturedAt: string; ohlcv?: OhlcvPoint[] };
 
-export type Unavailable = { kind: "unavailable"; reason: "rate_limited" | "plan" | "not_found" | "upstream" | "timeout"; message: string };
+export type Unavailable = { kind: "unavailable"; reason: "rate_limited" | "plan" | "not_found" | "upstream" | "timeout" | "no_key"; message: string };
 export type Result<T> = { kind: "ok"; value: T } | Unavailable;
