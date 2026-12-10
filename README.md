@@ -40,6 +40,17 @@ Production build:
 npm run build && npm start
 ```
 
+**What success looks like.** The app opens on the checker. Type
+`DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` (BONK), leave the size at 1000, press
+Enter. Within a second you should land on a verdict page reading "Selling $1,000 of Bonk would
+move the price about 0.56%", with six stats, a pools table and a provenance line at the bottom
+carrying the Coingecko endpoints and the read time. Change the size to 250000 and press
+"Re-run for this size": the verdict turns to Trap and the headline says 65.65%.
+
+If instead you see "No Coingecko API key is configured", the key did not reach
+`.env.local`. If you see "Coingecko is rate-limiting us", wait a minute; the free plan allows
+100 calls a minute and each page view costs three.
+
 ## What it answers
 
 A token can show a $50M market cap and still have $4,000 of real depth, so the person
