@@ -30,3 +30,9 @@ export const BAND_SENTENCE: Record<Band, string> = {
   TRAP:
     "At this size the exit is the trade. Selling would move the price hard, and that move is what you would be paid.",
 };
+
+export const BAND_RULE: Record<Band, string> = {
+  EXITABLE: "Exitable needs 10x or more.",
+  THIN: "Thin is between 1x and 10x.",
+  TRAP: "Trap is below 1x, or no pool holds $1,000.",
+};

@@ -5,7 +5,7 @@ import { fetchPoolOhlcv, fetchSnapshot } from "../../../lib/coingecko";
 import { buildExitModel } from "../../../lib/exit";
 import { isSolanaAddress, parseSize } from "../../../lib/examples";
 import { ago, compactUsd, pct, price, readAt, shortAddress, usd } from "../../../lib/format";
-import { BAND_SENTENCE, VerdictBadge } from "../../../components/VerdictBadge";
+import { BAND_RULE, BAND_SENTENCE, VerdictBadge } from "../../../components/VerdictBadge";
 import { CapacityBar } from "../../../components/CapacityBar";
 import { PoolTable } from "../../../components/PoolTable";
 import { Sparkline } from "../../../components/Sparkline";
@@ -137,6 +137,11 @@ export default async function TokenPage({ params, searchParams }: Props) {
       <div className="section split">
         <div className="card">
           <h3>Why this verdict</h3>
+          <div className="ruleline">
+            Capacity at a 5% move is{" "}
+            <strong>{model.capacity5pctUsd > 0 ? `${(model.capacity5pctUsd / size).toFixed(1)}x` : "0x"}</strong> your
+            position. <span style={{ color: "var(--ink-faint)" }}>{BAND_RULE[model.band]}</span>
+          </div>
           <ul className="reasons">
             {model.reasons.length === 0 ? <li>Nothing in the data stands out. The depth is there for a size like yours.</li> : null}
             {model.reasons.map((r) => (
