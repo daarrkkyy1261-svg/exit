@@ -19,11 +19,14 @@ Written down because a number you cannot check is worse than no number.
   move, not the all-in cost of the trade.
 - **No future liquidity.** Depth that arrives or leaves while you are selling is invisible
   here.
-- **One page of pools.** The Demo plan returns 20 pools for a token; a token with more is
-  measured on its first 20 by Coingecko's ordering. Pools above page 1 need Analyst.
-- **No holder data.** `top_holders` and `trades` are Analyst-tier, so the app cannot show
-  who holds the supply. A token can pass the depth test and still be one wallet away from a
-  dump.
+- **One page of pools.** The app reads the first page of pools for a token, which the free
+  Demo plan caps at 20; a token with more is measured on its first 20 by Coingecko's ordering.
+  With an Analyst key more pages exist and the app still reads one, deliberately, so the same
+  token shows the same number on a free key and on a paid one.
+- **No holder data in the verdict.** `top_holders` and `trades` are Analyst-tier. The app is
+  built to run on a free key, so the verdict never depends on them, and a token can pass the
+  depth test and still be one wallet away from a dump. That gap is named here rather than
+  hidden.
 
 ## The data
 
