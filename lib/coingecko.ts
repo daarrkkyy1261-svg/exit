@@ -1,7 +1,20 @@
 import type { OhlcvPoint, Pool, Result, TokenInfo, TokenSnapshot } from "./types";
 
-const BASE = "https://api.coingecko.com/api/v3";
+const DEMO_BASE = "https://api.coingecko.com/api/v3";
+const PRO_BASE = "https://pro-api.coingecko.com/api/v3";
 const TIMEOUT_MS = 8_000;
+
+/**
+ * Coingecko serves two hosts: the public one with `x-cg-demo-api-key`, and the Pro
+ * one with `x-cg-pro-api-key` (Analyst plan and above). Which host and header to use
+ * comes from the environment so a Demo key and an Analyst key are both supported
+ * without a code change.
+ */
+export function apiConfig(): { base: string; header: string } {
+  const base = process.env.CG_API_BASE ?? DEMO_BASE;
+  const header = process.env.CG_API_HEADER ?? (base.includes("pro-api") ? "x-cg-pro-api-key" : "x-cg-demo-api-key");
+  return { base, header };
+}
 
 type Raw = any;
 
@@ -61,9 +74,10 @@ export function mapOhlcv(raw: Raw): OhlcvPoint[] {
 async function get(path: string, key: string | undefined): Promise<Result<Raw>> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const { base, header } = apiConfig();
   try {
-    const res = await fetch(`${BASE}${path}`, {
-      headers: key ? { "x-cg-demo-api-key": key, accept: "application/json" } : { accept: "application/json" },
+    const res = await fetch(`${base}${path}`, {
+      headers: key ? { [header]: key, accept: "application/json" } : { accept: "application/json" },
       signal: controller.signal,
       cache: "no-store",
     });
