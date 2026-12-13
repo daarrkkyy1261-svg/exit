@@ -12,14 +12,14 @@
     "verdicts": "tsx scripts/verdicts.ts"
   },
   "dependencies": {
-    "next": "15.1.6",
-    "react": "19.0.0",
-    "react-dom": "19.0.0"
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "22.10.5",
-    "@types/react": "19.0.7",
-    "@types/react-dom": "19.0.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "playwright": "^1.66.0",
     "typescript": "5.7.3",
     "vitest": "2.1.8"
